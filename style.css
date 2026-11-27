@@ -1,9 +1,17 @@
-:root {
-    --foreground: rgb(156, 163, 241);
-    --background: rgb(76, 87, 207);
-    --background-darker: rgb(190, 190, 190);
-}
+:root { --accent: #8b9cff; }
 
-a {
-    text-decoration: none;
-}
+#outer { max-width: 760px; margin: auto; padding: 96px 20px 48px; }
+h1 { font-size: clamp(32px, 6vw, 52px); letter-spacing: -.03em; }
+#outer-upper { display: block; margin-bottom: 40px; }
+#outer-upper::after { content: "Interactive visualisations of classic algorithms."; display: block; margin-top: 6px; font-size: 16px; color: var(--muted); }
+
+#inner { display: grid; gap: 32px; padding: 0; }
+#inner-left { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+#inner-middle { padding: 0; background: none; border: 0; color: var(--muted); line-height: 1.75; }
+#inner-middle p:last-child { font-size: 12px; }
+
+#inner-left .card { margin: 0; padding: 20px; text-align: left; font-size: 15px; font-weight: 600; background: var(--panel); border-top: 3px solid var(--c); transition: background .15s, transform .15s; }
+.card span { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.card:hover { background: var(--raised); border-color: var(--line); border-top-color: var(--c); transform: translateY(-2px); }
+.maze { --c: #3ecf8e; }
+.geo { --c: #f2a541; }

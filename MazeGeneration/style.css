@@ -1,14 +1,26 @@
-:root {
-    --foreground: rgb(128, 245, 128);
-    --background: rgb(91, 175, 91);
-    --background-darker: rgb(56, 104, 56);
+:root { --accent: #3ecf8e; }
+
+/* fixed square stage; main.js sets --cell so every maze fills it */
+#inner { display: grid; grid-template-columns: auto minmax(280px, 1fr); }
+#inner-middle { width: min(100vw - 300px - 56px - 24px - 280px, 100vh - 56px); }
+#maze { display: grid; place-items: center; aspect-ratio: 1; }
+#maze table { border-collapse: collapse; table-layout: fixed; }
+#maze td {
+    width: var(--cell, 20px);
+    height: var(--cell, 20px);
+    padding: 0;
+    position: relative;
+    font-size: 0;
+    line-height: 0;
+    cursor: crosshair;
+}
+/* animated square (main.js), sized in % of the cell */
+.dummy { position: absolute; top: 50%; left: 50%; width: 0; height: 0; z-index: 5; }
+
+@media (max-width: 860px) {
+    #inner { grid-template-columns: 1fr; }
+    #inner-middle { width: 100%; }
 }
 
-table {
-    table-layout: fixed;
-}
-
-th,td {
-    min-width: 20px;
-    min-height: 20px;
-}
+/* long algorithm lists: two columns keep the controls above the fold */
+#sidebar .button-outer { width: calc(50% - 1px); }

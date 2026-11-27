@@ -422,7 +422,17 @@ function drawMaze()
     maze_html += "</table>";
 
     document.getElementById("maze").innerHTML = maze_html;
+    fitMaze();
 }
+
+// scale cells so every maze fills the same square area
+function fitMaze()
+{
+    const maze = document.getElementById("maze");
+    const cells = Math.max(matrix.length, matrix[0].length);
+    maze.style.setProperty("--cell", Math.floor(maze.clientWidth / cells) + "px");
+}
+window.addEventListener("resize", () => matrix && fitMaze());
 
 // draws the single square of the maze again
 // if animated is true: it animates from the original color in the table,
@@ -484,25 +494,25 @@ function drawMazeUpdate(x, y, animated=true, duration=350)
             div.animate([{
                 // start keyframe
                 backgroundColor: beginColor,
-                top: "10px",
-                left: "10px",
-                width: "1px",
-                height: "1px"
+                top: "50%",
+                left: "50%",
+                width: "0%",
+                height: "0%"
             },
             {
                 // middle keyframe (make square a bit too big)
-                top: "-3px",
-                left: "-3px",
-                width: "26px",
-                height: "26px"
+                top: "-15%",
+                left: "-15%",
+                width: "130%",
+                height: "130%"
             },
             {
                 // end keyframe (make square the right size)
                 backgroundColor: newColor,
-                top: "0px",
-                left: "0px",
-                width: "20px",
-                height: "20px"
+                top: "0%",
+                left: "0%",
+                width: "100%",
+                height: "100%"
             }], { duration: duration});
         }
 

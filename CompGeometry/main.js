@@ -13,12 +13,12 @@ window.onload = function()
         // internal canvas data struct
     canvas = new Canvas([], [], [], [], []);
         // html
-    document.getElementById("mainCanvas").innerHTML = `<canvas id=\"canvas\" width=\"${CANVAS_WIDTH}\" height=\"${CANVAS_HEIGHT}\"></canvas>`;
+    document.getElementById("mainCanvas").innerHTML = `<canvas id=\"canvas\" width=\"${2*CANVAS_WIDTH}\" height=\"${2*CANVAS_HEIGHT}\"></canvas>`;
         // html elements
     canvasElem = document.getElementById("canvas");
     ctx = canvasElem.getContext("2d");
     ctx.translate(0, canvasElem.height);
-    ctx.scale(1, -1);
+    ctx.scale(2, -2); // 2x backing store keeps the CSS-scaled canvas sharp
         // listen for mouse events
     canvasElem.onmousedown = function(e){handleMouseDown(e);};
     canvasElem.onmousemove = function(e){handleMouseMove(e);};
@@ -229,11 +229,14 @@ function enableGenerate()
     // and then move the point by that distance
 var startX;
 var startY;
-    // variables to save canvas and scroll offsets
-var offsetX;
-var offsetY;
-var scrollX;
-var scrollY;
+
+// mouse position in canvas coordinates (canvas is CSS-scaled, origin bottom-left)
+function canvasPos(e)
+{
+    const r = canvasElem.getBoundingClientRect();
+    return [(e.clientX - r.left) * CANVAS_WIDTH / r.width,
+            CANVAS_HEIGHT - (e.clientY - r.top) * CANVAS_HEIGHT / r.height];
+}
 
     // holds intex of selected point
 var selectedPoint = -1;
@@ -251,14 +254,8 @@ function handleMouseDown(e)
     if(TIMEOUTS.timeouts.length > 0)
         return;
 
-    offsetX = canvasElem.offsetLeft;
-    offsetY = canvasElem.offsetTop;
-    scrollX = document.documentElement.scrollLeft;
-    scrollY = document.documentElement.scrollTop;
-
     e.preventDefault();
-    startX = parseInt(e.clientX - offsetX + scrollX);
-    startY = parseInt(-e.clientY + offsetY + CANVAS_HEIGHT - scrollY); // because canvas origin is bottomleft instead of bottomright
+    [startX, startY] = canvasPos(e);
 
     // points
     for(let i = 0; i < canvas.points.length; i++)
@@ -302,8 +299,7 @@ function handleMouseMove(e)
         return;
 
     e.preventDefault();
-    mouseX = parseInt(e.clientX - offsetX + scrollX);
-    mouseY = parseInt(-e.clientY + offsetY + CANVAS_HEIGHT - scrollY); // because canvas origin is bottomleft instead of bottomright
+    [mouseX, mouseY] = canvasPos(e);
 
     let dx = mouseX - startX;
     let dy = mouseY - startY;

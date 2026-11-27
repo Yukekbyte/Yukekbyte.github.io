@@ -2,8 +2,10 @@
 <html>
 <head>
     <meta charset= "UTF-8">
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="../pagestyle.css">
+    <link rel="stylesheet" href="style.css">
     <script src="header.js"></script>
     <script src="main.js"></script>
     <script src="maze_algorithms/dfs.js"></script>
@@ -24,10 +26,11 @@
 <body>
 
     <div id="outer">
-        
-        
+
+        <aside id="sidebar">
         <div id="outer-upper">
         
+            <a class="home" href="../index.html" title="Home">&larr;</a>
             <h1>Maze Generation</h1>
 
             <button id="DFS-button" class="button-outer" onclick="changeAlgorithm(id)">DFS</button>
@@ -39,9 +42,17 @@
             <button id="SAN-button" class="button-outer" onclick="changeAlgorithm(id)">Sandbox</button>
 
         </div>
+        <div id="outer-lower">
 
-        <div id="inner">
+            <h1>Pathfinding</h1>
 
+            <button id="SDFS-button" class="button-outer" onclick="changeSearchAlgorithm(id)">DFS</button>
+            <button id="SBFS-button" class="button-outer" onclick="changeSearchAlgorithm(id)">BFS</button>
+            <button id="SAST-button" class="button-outer" onclick="changeSearchAlgorithm(id)">A*</button>
+            <button id="SGRE-button" class="button-outer" onclick="changeSearchAlgorithm(id)">Greedy</button>
+            <button id="SBID-button" class="button-outer" onclick="changeSearchAlgorithm(id)">Bidirectional</button>
+
+        </div>
             <div id="inner-left">
                 <div id="inner-left-inner">
                     <div>
@@ -111,6 +122,8 @@
                     <button id="button-find" class="button-inner" onclick="generateSearch()">Find</button>
                 </div>
             </div>
+        </aside>
+        <div id="inner">
 
             <div id="inner-middle">
                 <div id="maze">
@@ -124,20 +137,7 @@
             
         </div>
 
-        <div id="outer-lower">
-
-            <h1>Pathfinding</h1>
-
-            <button id="SDFS-button" class="button-outer" onclick="changeSearchAlgorithm(id)">DFS</button>
-            <button id="SBFS-button" class="button-outer" onclick="changeSearchAlgorithm(id)">BFS</button>
-            <button id="SAST-button" class="button-outer" onclick="changeSearchAlgorithm(id)">A*</button>
-            <button id="SGRE-button" class="button-outer" onclick="changeSearchAlgorithm(id)">Greedy</button>
-            <button id="SBID-button" class="button-outer" onclick="changeSearchAlgorithm(id)">Bidirectional</button>
-
-        </div>
-
     </div>
 
-    
 </body>
 </html>

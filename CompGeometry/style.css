@@ -1,14 +1,11 @@
-:root {
-    --foreground: #ffe169; /* Lighter yellow */
-    --background: #dbb42c; /* Medium yellow */
-    --background-darker: #a47e1b; /* Darker yellow */
-}
+:root { --accent: #f2a541; }
 
-#inner-left {
-    width: 575px;
-}
+/* canvas beside info, capped by viewport height (main.js maps mouse coords to the scaled size) */
+#inner { display: grid; grid-template-columns: auto minmax(280px, 1fr); }
+#inner-middle { width: min(100vw - 300px - 56px - 24px - 280px, (100vh - 80px) * 950 / 630); }
+canvas { display: block; width: 100%; height: auto; border-radius: 8px; }
 
-canvas {
-    border: 10px solid black;
-    border-radius: 20px;
+@media (max-width: 860px) {
+    #inner { grid-template-columns: 1fr; }
+    #inner-middle { width: 100%; }
 }

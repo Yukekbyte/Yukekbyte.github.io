@@ -2,8 +2,10 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
         <link rel="stylesheet" href="pagestyle.css">
+        <link rel="stylesheet" href="style.css">
         <script src="main.js"></script>
 
         <title>Algorithm Visualizer</title>
@@ -18,13 +20,13 @@
             </div>
 
             <div id="inner">
-    
+
                 <div id="inner-left">
-                    <a class="button-inner" href="MazeGeneration/index.html">Maze Generator and Pathfinding</a>
-                    <a class="button-inner" href="CompGeometry/index.html">Computational Geometry</a>
+                    <a class="button-inner card maze" href="MazeGeneration/index.html">Maze Generator and Pathfinding<span>DFS, Wilson, Kruskal, A*, ...</span></a>
+                    <a class="button-inner card geo" href="CompGeometry/index.html">Computational Geometry<span>Convex hulls, triangulation, Voronoi, ...</span></a>
                     <!--<a class="button-inner" href="MazeGeneration/index.html">Sorting</a>-->
                 </div>
-    
+
                 <div id="inner-middle">
                     <p>This is a hobby project to visualise algorithms to better understand them and (mainly) because it is fun to look at. 
                        The code is definitely not wrote with optimisation in mind and edge cases are not always supported. I would have liked 
@@ -32,7 +34,8 @@
                        fractals, but because of the non-optimised pipeline that is how I write code, this project took longer than expected (a classic). 
                        Perhaps I will add some new algorithms after I have forgotten how tedious the bugfixing process is (not that this code is bugfree). Sorting algorithms is
                        also one I would see myself visualise in the future. A last remark: I am not colorblind, I am just not capable of picking great colors.</p>
-
+                        
+                       2026 Update: I revised the design with help of AI, the underlying code remains unchanged.
                     <p>&copy; Yukekbyte</p>
                 </div>
     
